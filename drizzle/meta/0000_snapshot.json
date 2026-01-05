@@ -1,0 +1,663 @@
+{
+  "id": "3c5068e9-2345-4731-995f-6a56582e929c",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.adhesion": {
+      "name": "adhesion",
+      "schema": "",
+      "columns": {
+        "code_adhesion": {
+          "name": "code_adhesion",
+          "type": "varchar(255)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "code_client": {
+          "name": "code_client",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statut_adherent": {
+          "name": "statut_adherent",
+          "type": "statut_adherent",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'actif'"
+        },
+        "points": {
+          "name": "points",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "points_utilises": {
+          "name": "points_utilises",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "date_creation": {
+          "name": "date_creation",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "date_expiration": {
+          "name": "date_expiration",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "adhesion_code_client_client_code_client_fk": {
+          "name": "adhesion_code_client_client_code_client_fk",
+          "tableFrom": "adhesion",
+          "tableTo": "client",
+          "columnsFrom": [
+            "code_client"
+          ],
+          "columnsTo": [
+            "code_client"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.article": {
+      "name": "article",
+      "schema": "",
+      "columns": {
+        "code_article": {
+          "name": "code_article",
+          "type": "varchar(255)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "libelle": {
+          "name": "libelle",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prix_achat": {
+          "name": "prix_achat",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statut_article": {
+          "name": "statut_article",
+          "type": "statut_article",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'disponible'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.client": {
+      "name": "client",
+      "schema": "",
+      "columns": {
+        "code_client": {
+          "name": "code_client",
+          "type": "varchar(255)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nom_client": {
+          "name": "nom_client",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prenom_client": {
+          "name": "prenom_client",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "adresse_postal": {
+          "name": "adresse_postal",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "facebook": {
+          "name": "facebook",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "instagram": {
+          "name": "instagram",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_creation": {
+          "name": "date_creation",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.commande_article": {
+      "name": "commande_article",
+      "schema": "",
+      "columns": {
+        "code_commande_article": {
+          "name": "code_commande_article",
+          "type": "varchar(255)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "code_commande": {
+          "name": "code_commande",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code_article": {
+          "name": "code_article",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quantite": {
+          "name": "quantite",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prix_achat": {
+          "name": "prix_achat",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prix_vente": {
+          "name": "prix_vente",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "commande_article_code_commande_commande_code_commande_fk": {
+          "name": "commande_article_code_commande_commande_code_commande_fk",
+          "tableFrom": "commande_article",
+          "tableTo": "commande",
+          "columnsFrom": [
+            "code_commande"
+          ],
+          "columnsTo": [
+            "code_commande"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "commande_article_code_article_article_code_article_fk": {
+          "name": "commande_article_code_article_article_code_article_fk",
+          "tableFrom": "commande_article",
+          "tableTo": "article",
+          "columnsFrom": [
+            "code_article"
+          ],
+          "columnsTo": [
+            "code_article"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.commande": {
+      "name": "commande",
+      "schema": "",
+      "columns": {
+        "code_commande": {
+          "name": "code_commande",
+          "type": "varchar(255)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "code_concierge": {
+          "name": "code_concierge",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "code_client": {
+          "name": "code_client",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statut_commande": {
+          "name": "statut_commande",
+          "type": "statut_commande",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'en_attente'"
+        },
+        "livraison_gratuite": {
+          "name": "livraison_gratuite",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "data_creation": {
+          "name": "data_creation",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "date_arrive": {
+          "name": "date_arrive",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "commande_code_concierge_concierge_code_concierge_fk": {
+          "name": "commande_code_concierge_concierge_code_concierge_fk",
+          "tableFrom": "commande",
+          "tableTo": "concierge",
+          "columnsFrom": [
+            "code_concierge"
+          ],
+          "columnsTo": [
+            "code_concierge"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "commande_code_client_client_code_client_fk": {
+          "name": "commande_code_client_client_code_client_fk",
+          "tableFrom": "commande",
+          "tableTo": "client",
+          "columnsFrom": [
+            "code_client"
+          ],
+          "columnsTo": [
+            "code_client"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.concierge": {
+      "name": "concierge",
+      "schema": "",
+      "columns": {
+        "code_concierge": {
+          "name": "code_concierge",
+          "type": "varchar(255)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nom_concierge": {
+          "name": "nom_concierge",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prenom_concierge": {
+          "name": "prenom_concierge",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numero_telephone": {
+          "name": "numero_telephone",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email_concierge": {
+          "name": "email_concierge",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.contact_client": {
+      "name": "contact_client",
+      "schema": "",
+      "columns": {
+        "code_contact": {
+          "name": "code_contact",
+          "type": "varchar(255)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "code_client": {
+          "name": "code_client",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nom": {
+          "name": "nom",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prenom": {
+          "name": "prenom",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "numero_telephone": {
+          "name": "numero_telephone",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type_contact": {
+          "name": "type_contact",
+          "type": "type_contact",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'mobile'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "contact_client_code_client_client_code_client_fk": {
+          "name": "contact_client_code_client_client_code_client_fk",
+          "tableFrom": "contact_client",
+          "tableTo": "client",
+          "columnsFrom": [
+            "code_client"
+          ],
+          "columnsTo": [
+            "code_client"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.paiement": {
+      "name": "paiement",
+      "schema": "",
+      "columns": {
+        "code_paiement": {
+          "name": "code_paiement",
+          "type": "varchar(255)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "code_commande": {
+          "name": "code_commande",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mode_de_paiement": {
+          "name": "mode_de_paiement",
+          "type": "mode_paiement",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "montant": {
+          "name": "montant",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type_paiement": {
+          "name": "type_paiement",
+          "type": "type_paiement",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'complet'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "paiement_code_commande_commande_code_commande_fk": {
+          "name": "paiement_code_commande_commande_code_commande_fk",
+          "tableFrom": "paiement",
+          "tableTo": "commande",
+          "columnsFrom": [
+            "code_commande"
+          ],
+          "columnsTo": [
+            "code_commande"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.stock": {
+      "name": "stock",
+      "schema": "",
+      "columns": {
+        "code_stock": {
+          "name": "code_stock",
+          "type": "varchar(255)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "code_article": {
+          "name": "code_article",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quantite": {
+          "name": "quantite",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "statut_stock": {
+          "name": "statut_stock",
+          "type": "statut_stock",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'en_stock'"
+        },
+        "date_creation": {
+          "name": "date_creation",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "now()"
+        },
+        "date_derniere_modif": {
+          "name": "date_derniere_modif",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "stock_code_article_article_code_article_fk": {
+          "name": "stock_code_article_article_code_article_fk",
+          "tableFrom": "stock",
+          "tableTo": "article",
+          "columnsFrom": [
+            "code_article"
+          ],
+          "columnsTo": [
+            "code_article"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.mode_paiement": {
+      "name": "mode_paiement",
+      "schema": "public",
+      "values": [
+        "especes",
+        "carte",
+        "virement",
+        "cheque"
+      ]
+    },
+    "public.statut_adherent": {
+      "name": "statut_adherent",
+      "schema": "public",
+      "values": [
+        "actif",
+        "inactif",
+        "expire"
+      ]
+    },
+    "public.statut_article": {
+      "name": "statut_article",
+      "schema": "public",
+      "values": [
+        "disponible",
+        "rupture",
+        "archive"
+      ]
+    },
+    "public.statut_commande": {
+      "name": "statut_commande",
+      "schema": "public",
+      "values": [
+        "en_attente",
+        "confirmee",
+        "expediee",
+        "livree",
+        "annulee"
+      ]
+    },
+    "public.statut_stock": {
+      "name": "statut_stock",
+      "schema": "public",
+      "values": [
+        "en_stock",
+        "stock_bas",
+        "rupture"
+      ]
+    },
+    "public.type_contact": {
+      "name": "type_contact",
+      "schema": "public",
+      "values": [
+        "mobile",
+        "fixe",
+        "autre"
+      ]
+    },
+    "public.type_paiement": {
+      "name": "type_paiement",
+      "schema": "public",
+      "values": [
+        "acompte",
+        "complet"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

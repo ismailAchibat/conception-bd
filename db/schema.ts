@@ -21,7 +21,7 @@ export const statutCommandeEnum = pgEnum("statut_commande", [
   "shipped",
   "arrived",
   "delivered",
-  "done"
+  "done",
 ]);
 export const statutArticleEnum = pgEnum("statut_article", [
   "in stock",
@@ -39,16 +39,18 @@ export const statutStockEnum = pgEnum("statut_stock", [
   "stock_bas",
   "rupture",
 ]);
-export const modePaiementEnum = pgEnum("mode_paiement", [
-  "cash",
-  "virement"
-]);
+export const modePaiementEnum = pgEnum("mode_paiement", ["cash", "virement"]);
 export const typePaiementEnum = pgEnum("type_paiement", ["acompte", "complet"]);
 export const statutAdherentEnum = pgEnum("statut_adherent", [
   "silver",
   "gold",
   "platinum",
   "ultimate",
+]);
+export const statutCadeauEnum = pgEnum("statut_cadeau", [
+  "disponible",
+  "rupture",
+  "indisponible",
 ]);
 
 // Tables
@@ -78,7 +80,7 @@ export const contactsClient = pgTable("contact_client", {
     .references(() => clients.code),
   nom: varchar("nom", { length: 255 }),
   prenom: varchar("prenom", { length: 255 }),
-  telephone: varchar("numero_telephone", { length: 50 }).notNull()
+  telephone: varchar("numero_telephone", { length: 50 }).notNull(),
 });
 
 export const adhesions = pgTable("adhesion", {
@@ -93,13 +95,33 @@ export const adhesions = pgTable("adhesion", {
   dateExpiration: date("date_expiration"),
 });
 
+export const catalogueCadeaux = pgTable("catalogue_cadeau", {
+  code: varchar("code_cadeau", { length: 255 }).primaryKey(),
+  libelle: varchar("libelle", { length: 255 }).notNull(),
+  prix: integer("prix").notNull(), // prix en points
+  quantite: integer("quantite").default(0),
+  statut: statutCadeauEnum("statut_cadeau").default("disponible"),
+});
+
+export const echangesPoints = pgTable("echange_points", {
+  code: varchar("code_echange_points", { length: 255 }).primaryKey(),
+  codeAdhesion: varchar("code_adhesion", { length: 255 })
+    .notNull()
+    .references(() => adhesions.code),
+  codeCadeau: varchar("code_cadeau", { length: 255 })
+    .notNull()
+    .references(() => catalogueCadeaux.code),
+  quantite: integer("quantite").default(1),
+  dateEchange: date("date_echange").defaultNow(),
+});
+
 export const commandes = pgTable("commande", {
   code: varchar("code_commande", { length: 255 }).primaryKey(),
   codeConcierge: varchar("code_concierge", { length: 255 }).references(
-    () => concierges.code
+    () => concierges.code,
   ),
   codeClient: varchar("code_client", { length: 255 }).references(
-    () => clients.code
+    () => clients.code,
   ),
   statut: statutCommandeEnum("statut_commande").default("to buy"),
   livraisonGratuite: boolean("livraison_gratuite").default(false),
@@ -149,6 +171,17 @@ export const commandeArticles = pgTable("commande_article", {
   prixVente: real("prix_vente").notNull(),
 });
 
+export const commandeCadeaux = pgTable("commande_cadeau", {
+  code: varchar("code_commande_cadeau", { length: 255 }).primaryKey(),
+  codeCommande: varchar("code_commande", { length: 255 })
+    .notNull()
+    .references(() => commandes.code),
+  codeEchangePoints: varchar("code_echange_points", { length: 255 })
+    .notNull()
+    .references(() => echangesPoints.code),
+  quantite: integer("quantite").default(1),
+});
+
 // Relations
 export const conciergesRelations = relations(concierges, ({ many }) => ({
   commandes: many(commandes),
@@ -170,11 +203,12 @@ export const contactsClientRelations = relations(contactsClient, ({ one }) => ({
   }),
 }));
 
-export const adhesionsRelations = relations(adhesions, ({ one }) => ({
+export const adhesionsRelations = relations(adhesions, ({ one, many }) => ({
   client: one(clients, {
     fields: [adhesions.codeClient],
     references: [clients.code],
   }),
+  echangesPoints: many(echangesPoints),
 }));
 
 export const commandesRelations = relations(commandes, ({ one, many }) => ({
@@ -188,6 +222,7 @@ export const commandesRelations = relations(commandes, ({ one, many }) => ({
   }),
   paiements: many(paiements),
   articles: many(commandeArticles),
+  cadeaux: many(commandeCadeaux),
 }));
 
 export const paiementsRelations = relations(paiements, ({ one }) => ({
@@ -223,5 +258,41 @@ export const commandeArticlesRelations = relations(
       fields: [commandeArticles.codeArticle],
       references: [articles.code],
     }),
-  })
+  }),
+);
+
+export const catalogueCadeauxRelations = relations(
+  catalogueCadeaux,
+  ({ many }) => ({
+    echangesPoints: many(echangesPoints),
+  }),
+);
+
+export const echangesPointsRelations = relations(
+  echangesPoints,
+  ({ one, many }) => ({
+    adhesion: one(adhesions, {
+      fields: [echangesPoints.codeAdhesion],
+      references: [adhesions.code],
+    }),
+    cadeau: one(catalogueCadeaux, {
+      fields: [echangesPoints.codeCadeau],
+      references: [catalogueCadeaux.code],
+    }),
+    commandeCadeaux: many(commandeCadeaux),
+  }),
+);
+
+export const commandeCadeauxRelations = relations(
+  commandeCadeaux,
+  ({ one }) => ({
+    commande: one(commandes, {
+      fields: [commandeCadeaux.codeCommande],
+      references: [commandes.code],
+    }),
+    echangePoints: one(echangesPoints, {
+      fields: [commandeCadeaux.codeEchangePoints],
+      references: [echangesPoints.code],
+    }),
+  }),
 );

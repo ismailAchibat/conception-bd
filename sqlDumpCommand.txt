@@ -1,4 +1,1 @@
-pg_dump \
-  --schema-only \
-  --dbname=***DB_URL*** \
-  --file=schema.sql
+pg_dump --schema-only --dbname="postgresql://neondb_owner:npg_8Y9GMuAmnaWq@ep-bold-hat-agzlhmhz-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require" --file=schema.sql

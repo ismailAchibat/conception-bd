@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getConcierges,
@@ -48,11 +49,11 @@ export default function ConciergesPage() {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editingConcierge, setEditingConcierge] = useState<Concierge | null>(
-    null
+    null,
   );
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [conciergeToDelete, setConciergeToDelete] = useState<string | null>(
-    null
+    null,
   );
 
   const { data: conciergesList, isLoading } = useQuery({
@@ -147,83 +148,88 @@ export default function ConciergesPage() {
     <div className="container mx-auto p-6">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold">Concierges</h1>
-        <Dialog
-          open={open}
-          onOpenChange={(value) => {
-            setOpen(value);
-            if (!value) setEditingConcierge(null);
-          }}
-        >
-          <DialogTrigger asChild>
-            <Button>Ajouter un concierge</Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px]">
-            <form onSubmit={handleSubmit}>
-              <DialogHeader>
-                <DialogTitle>
-                  {editingConcierge
-                    ? "Modifier le concierge"
-                    : "Nouveau concierge"}
-                </DialogTitle>
-                <DialogDescription>
-                  Remplissez les informations du concierge
-                </DialogDescription>
-              </DialogHeader>
-              <div className="grid gap-4 py-4">
-                <div className="grid gap-2">
-                  <Label htmlFor="code">Code *</Label>
-                  <Input
-                    id="code"
-                    name="code"
-                    defaultValue={editingConcierge?.code}
-                    disabled={!!editingConcierge}
-                    required
-                  />
+        <div className="flex gap-2">
+          <Dialog
+            open={open}
+            onOpenChange={(value) => {
+              setOpen(value);
+              if (!value) setEditingConcierge(null);
+            }}
+          >
+            <DialogTrigger asChild>
+              <Button>Ajouter un concierge</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[500px]">
+              <form onSubmit={handleSubmit}>
+                <DialogHeader>
+                  <DialogTitle>
+                    {editingConcierge
+                      ? "Modifier le concierge"
+                      : "Nouveau concierge"}
+                  </DialogTitle>
+                  <DialogDescription>
+                    Remplissez les informations du concierge
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="code">Code *</Label>
+                    <Input
+                      id="code"
+                      name="code"
+                      defaultValue={editingConcierge?.code}
+                      disabled={!!editingConcierge}
+                      required
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="nom">Nom *</Label>
+                    <Input
+                      id="nom"
+                      name="nom"
+                      defaultValue={editingConcierge?.nom}
+                      required
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="prenom">Prénom *</Label>
+                    <Input
+                      id="prenom"
+                      name="prenom"
+                      defaultValue={editingConcierge?.prenom}
+                      required
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="telephone">Téléphone</Label>
+                    <Input
+                      id="telephone"
+                      name="telephone"
+                      defaultValue={editingConcierge?.telephone || ""}
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      id="email"
+                      name="email"
+                      type="email"
+                      defaultValue={editingConcierge?.email || ""}
+                    />
+                  </div>
                 </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="nom">Nom *</Label>
-                  <Input
-                    id="nom"
-                    name="nom"
-                    defaultValue={editingConcierge?.nom}
-                    required
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="prenom">Prénom *</Label>
-                  <Input
-                    id="prenom"
-                    name="prenom"
-                    defaultValue={editingConcierge?.prenom}
-                    required
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="telephone">Téléphone</Label>
-                  <Input
-                    id="telephone"
-                    name="telephone"
-                    defaultValue={editingConcierge?.telephone || ""}
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    defaultValue={editingConcierge?.email || ""}
-                  />
-                </div>
-              </div>
-              <DialogFooter>
-                <Button type="submit">
-                  {editingConcierge ? "Modifier" : "Créer"}
-                </Button>
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        </Dialog>
+                <DialogFooter>
+                  <Button type="submit">
+                    {editingConcierge ? "Modifier" : "Créer"}
+                  </Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+          </Dialog>
+          <Link href="/">
+            <Button variant="outline">Retour à l'accueil</Button>
+          </Link>
+        </div>
       </div>
 
       <div className="border rounded-lg">

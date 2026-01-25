@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getCommandes,
@@ -57,22 +58,26 @@ import { commandes } from "@/db/schema";
 type Commande = typeof commandes.$inferSelect;
 
 const STATUT_LABELS: Record<string, string> = {
-  en_attente: "En attente",
-  confirmee: "Confirmée",
-  expediee: "Expédiée",
-  livree: "Livrée",
-  annulee: "Annulée",
+  "to buy": "À acheter",
+  bought: "Acheté",
+  packed: "Emballé",
+  shipped: "Expédié",
+  arrived: "Arrivé",
+  delivered: "Livré",
+  done: "Terminé",
 };
 
 const STATUT_COLORS: Record<
   string,
   "default" | "secondary" | "destructive" | "outline"
 > = {
-  en_attente: "outline",
-  confirmee: "secondary",
-  expediee: "default",
-  livree: "default",
-  annulee: "destructive",
+  "to buy": "outline",
+  bought: "secondary",
+  packed: "default",
+  shipped: "default",
+  arrived: "secondary",
+  delivered: "default",
+  done: "default",
 };
 
 export default function CommandesPage() {
@@ -152,7 +157,7 @@ export default function CommandesPage() {
       code: formData.get("code") as string,
       codeConcierge: (formData.get("codeConcierge") as string) || null,
       codeClient: (formData.get("codeClient") as string) || null,
-      statut: (formData.get("statut") as any) || "en_attente",
+      statut: (formData.get("statut") as any) || "to buy",
       livraisonGratuite,
       dateCreation: editingCommande?.dateCreation,
       dateArrive: (formData.get("dateArrive") as string) || null,
@@ -191,134 +196,147 @@ export default function CommandesPage() {
     <div className="container mx-auto p-6">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold">Commandes</h1>
-        <Dialog
-          open={open}
-          onOpenChange={(value) => {
-            setOpen(value);
-            if (!value) {
-              setEditingCommande(null);
-              setLivraisonGratuite(false);
-            }
-          }}
-        >
-          <DialogTrigger asChild>
-            <Button>Ajouter une commande</Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
-            <form onSubmit={handleSubmit}>
-              <DialogHeader>
-                <DialogTitle>
-                  {editingCommande
-                    ? "Modifier la commande"
-                    : "Nouvelle commande"}
-                </DialogTitle>
-                <DialogDescription>
-                  Remplissez les informations de la commande
-                </DialogDescription>
-              </DialogHeader>
-              <div className="grid gap-4 py-4">
-                <div className="grid gap-2">
-                  <Label htmlFor="code">Code *</Label>
-                  <Input
-                    id="code"
-                    name="code"
-                    defaultValue={editingCommande?.code}
-                    disabled={!!editingCommande}
-                    required
-                  />
+        <div className="flex gap-2">
+          <Dialog
+            open={open}
+            onOpenChange={(value) => {
+              setOpen(value);
+              if (!value) {
+                setEditingCommande(null);
+                setLivraisonGratuite(false);
+              }
+            }}
+          >
+            <DialogTrigger asChild>
+              <Button>Ajouter une commande</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+              <form onSubmit={handleSubmit}>
+                <DialogHeader>
+                  <DialogTitle>
+                    {editingCommande
+                      ? "Modifier la commande"
+                      : "Nouvelle commande"}
+                  </DialogTitle>
+                  <DialogDescription>
+                    Remplissez les informations de la commande
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="code">Code *</Label>
+                    <Input
+                      id="code"
+                      name="code"
+                      defaultValue={editingCommande?.code}
+                      disabled={!!editingCommande}
+                      required
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="codeClient">Client</Label>
+                    <Select
+                      name="codeClient"
+                      defaultValue={editingCommande?.codeClient || undefined}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Sélectionner un client" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {clientsList?.map((client) => (
+                          <SelectItem key={client.code} value={client.code}>
+                            {client.nom} {client.prenom}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="codeConcierge">Concierge</Label>
+                    <Select
+                      name="codeConcierge"
+                      defaultValue={editingCommande?.codeConcierge || undefined}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Sélectionner un concierge" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {conciergesList?.map((concierge) => (
+                          <SelectItem
+                            key={concierge.code}
+                            value={concierge.code}
+                          >
+                            {concierge.nom} {concierge.prenom}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="statut">Statut</Label>
+                    <Select
+                      name="statut"
+                      defaultValue={editingCommande?.statut || "to buy"}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="to buy">À acheter</SelectItem>
+                        <SelectItem value="bought">Acheté</SelectItem>
+                        <SelectItem value="packed">Emballé</SelectItem>
+                        <SelectItem value="shipped">Expédié</SelectItem>
+                        <SelectItem value="arrived">Arrivé</SelectItem>
+                        <SelectItem value="delivered">Livré</SelectItem>
+                        <SelectItem value="done">Terminé</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="livraisonGratuite"
+                      checked={livraisonGratuite}
+                      onCheckedChange={(checked) =>
+                        setLivraisonGratuite(checked as boolean)
+                      }
+                    />
+                    <Label
+                      htmlFor="livraisonGratuite"
+                      className="cursor-pointer"
+                    >
+                      Livraison gratuite
+                    </Label>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="dateArrive">Date d'arrivée</Label>
+                    <Input
+                      id="dateArrive"
+                      name="dateArrive"
+                      type="date"
+                      defaultValue={editingCommande?.dateArrive || ""}
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="note">Note</Label>
+                    <Textarea
+                      id="note"
+                      name="note"
+                      defaultValue={editingCommande?.note || ""}
+                    />
+                  </div>
                 </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="codeClient">Client</Label>
-                  <Select
-                    name="codeClient"
-                    defaultValue={editingCommande?.codeClient || undefined}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner un client" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {clientsList?.map((client) => (
-                        <SelectItem key={client.code} value={client.code}>
-                          {client.nom} {client.prenom}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="codeConcierge">Concierge</Label>
-                  <Select
-                    name="codeConcierge"
-                    defaultValue={editingCommande?.codeConcierge || undefined}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Sélectionner un concierge" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {conciergesList?.map((concierge) => (
-                        <SelectItem key={concierge.code} value={concierge.code}>
-                          {concierge.nom} {concierge.prenom}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="statut">Statut</Label>
-                  <Select
-                    name="statut"
-                    defaultValue={editingCommande?.statut || "en_attente"}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="en_attente">En attente</SelectItem>
-                      <SelectItem value="confirmee">Confirmée</SelectItem>
-                      <SelectItem value="expediee">Expédiée</SelectItem>
-                      <SelectItem value="livree">Livrée</SelectItem>
-                      <SelectItem value="annulee">Annulée</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Checkbox
-                    id="livraisonGratuite"
-                    checked={livraisonGratuite}
-                    onCheckedChange={(checked) =>
-                      setLivraisonGratuite(checked as boolean)
-                    }
-                  />
-                  <Label htmlFor="livraisonGratuite" className="cursor-pointer">
-                    Livraison gratuite
-                  </Label>
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="dateArrive">Date d'arrivée</Label>
-                  <Input
-                    id="dateArrive"
-                    name="dateArrive"
-                    type="date"
-                    defaultValue={editingCommande?.dateArrive || ""}
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="note">Note</Label>
-                  <Textarea
-                    id="note"
-                    name="note"
-                    defaultValue={editingCommande?.note || ""}
-                  />
-                </div>
-              </div>
-              <DialogFooter>
-                <Button type="submit">
-                  {editingCommande ? "Modifier" : "Créer"}
-                </Button>
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        </Dialog>
+                <DialogFooter>
+                  <Button type="submit">
+                    {editingCommande ? "Modifier" : "Créer"}
+                  </Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+          </Dialog>
+          <Link href="/">
+            <Button variant="outline">Retour à l'accueil</Button>
+          </Link>
+        </div>
       </div>
 
       <div className="border rounded-lg">
@@ -343,10 +361,8 @@ export default function CommandesPage() {
                 <TableCell>{commande.codeClient || "-"}</TableCell>
                 <TableCell>{commande.codeConcierge || "-"}</TableCell>
                 <TableCell>
-                  <Badge
-                    variant={STATUT_COLORS[commande.statut || "en_attente"]}
-                  >
-                    {STATUT_LABELS[commande.statut || "en_attente"]}
+                  <Badge variant={STATUT_COLORS[commande.statut || "to buy"]}>
+                    {STATUT_LABELS[commande.statut || "to buy"]}
                   </Badge>
                 </TableCell>
                 <TableCell>

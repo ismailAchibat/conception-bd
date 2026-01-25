@@ -40,10 +40,6 @@ export default function Page() {
     <div className="container mx-auto p-6 max-w-6xl">
       <div className="mb-8">
         <h1 className="text-4xl font-bold mb-2">Gestion de Base de Données</h1>
-        <p className="text-muted-foreground">
-          Gérez vos concierges, clients, commandes et articles en toute
-          simplicité
-        </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -68,21 +64,6 @@ export default function Page() {
             </CardContent>
           </Card>
         ))}
-      </div>
-
-      <div className="mt-12 p-6 bg-muted rounded-lg">
-        <h2 className="text-2xl font-semibold mb-4">À propos</h2>
-        <p className="text-muted-foreground mb-4">
-          Cette application vous permet de gérer efficacement votre base de
-          données avec les fonctionnalités suivantes :
-        </p>
-        <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-          <li>Gestion complète des concierges avec informations de contact</li>
-          <li>Gestion des clients, contacts et adhésions</li>
-          <li>Suivi des commandes avec statuts et paiements</li>
-          <li>Gestion des articles et stocks en temps réel</li>
-          <li>Interface intuitive avec notifications</li>
-        </ul>
       </div>
     </div>
   );

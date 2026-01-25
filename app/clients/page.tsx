@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getClients,
@@ -147,101 +148,106 @@ export default function ClientsPage() {
     <div className="container mx-auto p-6">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold">Clients</h1>
-        <Dialog
-          open={open}
-          onOpenChange={(value) => {
-            setOpen(value);
-            if (!value) setEditingClient(null);
-          }}
-        >
-          <DialogTrigger asChild>
-            <Button>Ajouter un client</Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
-            <form onSubmit={handleSubmit}>
-              <DialogHeader>
-                <DialogTitle>
-                  {editingClient ? "Modifier le client" : "Nouveau client"}
-                </DialogTitle>
-                <DialogDescription>
-                  Remplissez les informations du client
-                </DialogDescription>
-              </DialogHeader>
-              <div className="grid gap-4 py-4">
-                <div className="grid gap-2">
-                  <Label htmlFor="code">Code *</Label>
-                  <Input
-                    id="code"
-                    name="code"
-                    defaultValue={editingClient?.code}
-                    disabled={!!editingClient}
-                    required
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
+        <div className="flex gap-2">
+          <Dialog
+            open={open}
+            onOpenChange={(value) => {
+              setOpen(value);
+              if (!value) setEditingClient(null);
+            }}
+          >
+            <DialogTrigger asChild>
+              <Button>Ajouter un client</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+              <form onSubmit={handleSubmit}>
+                <DialogHeader>
+                  <DialogTitle>
+                    {editingClient ? "Modifier le client" : "Nouveau client"}
+                  </DialogTitle>
+                  <DialogDescription>
+                    Remplissez les informations du client
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
                   <div className="grid gap-2">
-                    <Label htmlFor="nom">Nom *</Label>
+                    <Label htmlFor="code">Code *</Label>
                     <Input
-                      id="nom"
-                      name="nom"
-                      defaultValue={editingClient?.nom}
+                      id="code"
+                      name="code"
+                      defaultValue={editingClient?.code}
+                      disabled={!!editingClient}
                       required
                     />
                   </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="prenom">Prénom *</Label>
-                    <Input
-                      id="prenom"
-                      name="prenom"
-                      defaultValue={editingClient?.prenom}
-                      required
-                    />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="grid gap-2">
+                      <Label htmlFor="nom">Nom *</Label>
+                      <Input
+                        id="nom"
+                        name="nom"
+                        defaultValue={editingClient?.nom}
+                        required
+                      />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="prenom">Prénom *</Label>
+                      <Input
+                        id="prenom"
+                        name="prenom"
+                        defaultValue={editingClient?.prenom}
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="adressePostal">Adresse postale</Label>
-                  <Textarea
-                    id="adressePostal"
-                    name="adressePostal"
-                    defaultValue={editingClient?.adressePostal || ""}
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    defaultValue={editingClient?.email || ""}
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-4">
                   <div className="grid gap-2">
-                    <Label htmlFor="facebook">Facebook</Label>
-                    <Input
-                      id="facebook"
-                      name="facebook"
-                      defaultValue={editingClient?.facebook || ""}
+                    <Label htmlFor="adressePostal">Adresse postale</Label>
+                    <Textarea
+                      id="adressePostal"
+                      name="adressePostal"
+                      defaultValue={editingClient?.adressePostal || ""}
                     />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="instagram">Instagram</Label>
+                    <Label htmlFor="email">Email</Label>
                     <Input
-                      id="instagram"
-                      name="instagram"
-                      defaultValue={editingClient?.instagram || ""}
+                      id="email"
+                      name="email"
+                      type="email"
+                      defaultValue={editingClient?.email || ""}
                     />
                   </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="grid gap-2">
+                      <Label htmlFor="facebook">Facebook</Label>
+                      <Input
+                        id="facebook"
+                        name="facebook"
+                        defaultValue={editingClient?.facebook || ""}
+                      />
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="instagram">Instagram</Label>
+                      <Input
+                        id="instagram"
+                        name="instagram"
+                        defaultValue={editingClient?.instagram || ""}
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <DialogFooter>
-                <Button type="submit">
-                  {editingClient ? "Modifier" : "Créer"}
-                </Button>
-              </DialogFooter>
-            </form>
-          </DialogContent>
-        </Dialog>
+                <DialogFooter>
+                  <Button type="submit">
+                    {editingClient ? "Modifier" : "Créer"}
+                  </Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+          </Dialog>
+          <Link href="/">
+            <Button variant="outline">Retour à l'accueil</Button>
+          </Link>
+        </div>
       </div>
 
       <div className="border rounded-lg">

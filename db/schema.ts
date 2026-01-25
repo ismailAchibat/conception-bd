@@ -15,16 +15,24 @@ import { relations } from "drizzle-orm";
 
 // Enums
 export const statutCommandeEnum = pgEnum("statut_commande", [
-  "en_attente",
-  "confirmee",
-  "expediee",
-  "livree",
-  "annulee",
+  "to buy",
+  "bought",
+  "packed",
+  "shipped",
+  "arrived",
+  "delivered",
+  "done"
 ]);
 export const statutArticleEnum = pgEnum("statut_article", [
-  "disponible",
-  "rupture",
-  "archive",
+  "in stock",
+  "available",
+  "not available",
+  "out of stock",
+  "packed",
+  "dispatched",
+  "arrived",
+  "delivered",
+  "other",
 ]);
 export const statutStockEnum = pgEnum("statut_stock", [
   "en_stock",
@@ -32,21 +40,15 @@ export const statutStockEnum = pgEnum("statut_stock", [
   "rupture",
 ]);
 export const modePaiementEnum = pgEnum("mode_paiement", [
-  "especes",
-  "carte",
-  "virement",
-  "cheque",
+  "cash",
+  "virement"
 ]);
 export const typePaiementEnum = pgEnum("type_paiement", ["acompte", "complet"]);
-export const typeContactEnum = pgEnum("type_contact", [
-  "mobile",
-  "fixe",
-  "autre",
-]);
 export const statutAdherentEnum = pgEnum("statut_adherent", [
-  "actif",
-  "inactif",
-  "expire",
+  "silver",
+  "gold",
+  "platinum",
+  "ultimate",
 ]);
 
 // Tables
@@ -76,8 +78,7 @@ export const contactsClient = pgTable("contact_client", {
     .references(() => clients.code),
   nom: varchar("nom", { length: 255 }),
   prenom: varchar("prenom", { length: 255 }),
-  telephone: varchar("numero_telephone", { length: 50 }).notNull(),
-  typeContact: typeContactEnum("type_contact").default("mobile"),
+  telephone: varchar("numero_telephone", { length: 50 }).notNull()
 });
 
 export const adhesions = pgTable("adhesion", {
@@ -85,7 +86,7 @@ export const adhesions = pgTable("adhesion", {
   codeClient: varchar("code_client", { length: 255 })
     .notNull()
     .references(() => clients.code),
-  statut: statutAdherentEnum("statut_adherent").default("actif"),
+  statut: statutAdherentEnum("statut_adherent").default("silver"),
   points: integer("points").default(0),
   pointsUtilises: integer("points_utilises").default(0),
   dateCreation: date("date_creation").defaultNow(),
@@ -100,7 +101,7 @@ export const commandes = pgTable("commande", {
   codeClient: varchar("code_client", { length: 255 }).references(
     () => clients.code
   ),
-  statut: statutCommandeEnum("statut_commande").default("en_attente"),
+  statut: statutCommandeEnum("statut_commande").default("to buy"),
   livraisonGratuite: boolean("livraison_gratuite").default(false),
   dateCreation: date("data_creation").defaultNow(),
   dateArrive: date("date_arrive"),
@@ -112,7 +113,7 @@ export const paiements = pgTable("paiement", {
   codeCommande: varchar("code_commande", { length: 255 })
     .notNull()
     .references(() => commandes.code),
-  modePaiement: modePaiementEnum("mode_de_paiement").notNull(),
+  modePaiement: modePaiementEnum("mode_de_paiement"),
   montant: real("montant").notNull(),
   typePaiement: typePaiementEnum("type_paiement").default("complet"),
 });
@@ -121,7 +122,7 @@ export const articles = pgTable("article", {
   code: varchar("code_article", { length: 255 }).primaryKey(),
   libelle: varchar("libelle", { length: 255 }).notNull(),
   prixAchat: real("prix_achat").notNull(),
-  statut: statutArticleEnum("statut_article").default("disponible"),
+  statut: statutArticleEnum("statut_article").default("in stock"),
 });
 
 export const stocks = pgTable("stock", {
